@@ -1,0 +1,35 @@
+wsl -d ubuntu
+curl -L https://foundry.paradigm.xyz | bash
+source ~/.bashrc
+foundryup
+forge --version
+anvil --version
+cast --version
+forge init .
+
+forge init
+forge build
+forge test
+forge install OpenZeppelin/openzeppelin-contracts@v5.4.0
+forge create src/HashirNFT.sol:HashirNFT --rpc-url $RPC_URL --private-key $PRIVATE_KEY --broadcast
+
+forge build
+forge test
+forge test -vvv
+forge test --match-test testMint
+forge test --match-contract HashirNFTTest
+
+cast call <CONTRACT_ADDRESS> "name()(string)" --rpc-url $RPC_URL
+cast call <CONTRACT_ADDRESS> "owner()(address)" --rpc-url $RPC_URL
+cast send <CONTRACT_ADDRESS> "mint(address)" <WALLET_ADDRESS> --rpc-url $RPC_URL --private-key $PRIVATE_KEY
+
+anvil
+forge create src/HashirNFT.sol:HashirNFT --rpc-url $RPC_URL --private-key $PRIVATE_KEY --broadcast
+
+forge fmt
+forge clean
+forge install
+forge remappings
+cast balance <WALLET_ADDRESS> --rpc-url $RPC_URL
+
+forge test
